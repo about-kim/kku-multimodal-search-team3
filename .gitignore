@@ -1,0 +1,34 @@
+# 이 파일 이름을 .gitignore 로 바꿔 저장소 맨 위에 두세요.
+
+# H&M 데이터·사진 (Kaggle 대회 규칙: 재배포 금지)
+data/
+*.csv
+*.parquet
+*.zip
+images/
+*.jpg
+*.jpeg
+*.png
+!docs/*.png
+
+# 모델·벡터·색인 (용량 큼, 데이터에서 파생)
+artifacts/
+runs/
+*.npy
+*.faiss
+*.index
+*.pt
+*.pth
+
+# 인증 정보
+kaggle.json
+.kaggle/
+.env
+
+# 파이썬
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
