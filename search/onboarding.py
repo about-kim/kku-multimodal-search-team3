@@ -23,7 +23,24 @@ def pick_representatives(X: np.ndarray, n: int, seed: int = C.SEED):
     """정규화된 벡터 X[N, d]에서 서로 다른 스타일의 대표 상품 n개의 index와 군집 번호를 반환.
     반환: (indices: 길이 n, 중복 없음), (clusters: 길이 n)"""
     # TODO(3팀, 2주차): k-means 군집별 대표 상품 고르기
-    raise NotImplementedError("2주차 과제입니다 (아직 공개 전)")
+    X = np.ascontiguousarray(X, dtype="float32")  # faiss는 float32, 연속 메모리만 받음
+    km = faiss.Kmeans(X.shape[1], n, niter=25, seed=seed, spherical=True)
+    km.train(X)
+    _, assign = km.index.search(X, 1)
+    assign = assign.ravel()
+    indices, clusters = [], []
+    for c in range(n):
+        members = np.where(assign == c)[0]
+        if len(members) == 0:  # 비어 있는 군집은 건너뜀
+            continue
+        indices.append(members[np.argmax(X[members] @ km.centroids[c])])
+        clusters.append(c)
+    if len(indices) < n:  # 빈 군집만큼 모자라면, 어느 중심에도 덜 가까운 상품부터 채움
+        rest = np.setdiff1d(np.arange(len(X)), indices)
+        far = rest[np.argsort((X[rest] @ km.centroids.T).max(1))[: n - len(indices)]]
+        indices += far.tolist()
+        clusters += assign[far].tolist()
+    return np.array(indices), np.array(clusters)
 
 
 def main():
