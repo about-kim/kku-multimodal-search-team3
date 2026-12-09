@@ -1,0 +1,84 @@
+{
+  "n": 1484,
+  "k": 10,
+  "model": "openai/clip-vit-base-patch32",
+  "device": "cpu",
+  "colour_words": [
+    "Turquoise",
+    "Orange",
+    "Purple",
+    "Yellow",
+    "Brown",
+    "Beige",
+    "Khaki",
+    "Green",
+    "White",
+    "Black",
+    "Pink",
+    "Navy",
+    "Blue",
+    "Grey",
+    "Red"
+  ],
+  "removed_colours": 2968,
+  "removed_collections": 1484,
+  "remaining_colours": 0,
+  "remaining_collections": 0,
+  "unique_texts_before": 1484,
+  "unique_texts_after": 1484,
+  "python": "3.14.7",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.4",
+  "week1_stored": {
+    "same_color": 0.9776954177897574,
+    "same_type": 0.9524932614555256,
+    "mean_sim": 0.9643914103507996,
+    "base_color": 0.06669023415419681,
+    "base_type": 0.1247607657676488
+  },
+  "results": [
+    {
+      "condition": "before",
+      "seed": 42,
+      "same_color": 0.9776954177897574,
+      "same_type": 0.9524932614555256,
+      "mean_sim": 0.9643914103507996,
+      "base_color": 0.06669023415419681,
+      "base_type": 0.1247607657676488,
+      "max_abs_diff_week1": 1.0132789611816406e-06
+    },
+    {
+      "condition": "after",
+      "seed": 42,
+      "same_color": 0.06846361185983828,
+      "same_type": 1.0,
+      "mean_sim": 0.9929859638214111,
+      "base_color": 0.06669023415419681,
+      "base_type": 0.1247607657676488,
+      "max_abs_diff_seed42": 0.0
+    },
+    {
+      "condition": "after",
+      "seed": 43,
+      "same_color": 0.06846361185983828,
+      "same_type": 1.0,
+      "mean_sim": 0.9929859638214111,
+      "base_color": 0.06669023415419681,
+      "base_type": 0.1247607657676488,
+      "max_abs_diff_seed42": 0.0
+    },
+    {
+      "condition": "after",
+      "seed": 44,
+      "same_color": 0.06846361185983828,
+      "same_type": 1.0,
+      "mean_sim": 0.9929859638214111,
+      "base_color": 0.06669023415419681,
+      "base_type": 0.1247607657676488,
+      "max_abs_diff_seed42": 0.0
+    }
+  ],
+  "items_sha256": "9040b36a814c288baa3f51a463a17f7a7a3b2a1e79327035bf061b3926e6aa0e",
+  "evaluation": "search.quality.neighbor_quality; k=10; all items; self excluded",
+  "seeds_note": "Fixed data, pretrained eval-mode encoder; seeds do not regenerate data."
+}
