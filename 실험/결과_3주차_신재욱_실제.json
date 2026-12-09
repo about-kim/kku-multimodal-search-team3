@@ -1,0 +1,128 @@
+{
+  "dataset": "real",
+  "items": 2000,
+  "fingerprint": "v1-3cb229cf2f",
+  "model": "openai/clip-vit-base-patch32",
+  "time": "2026-11-13T22:54:31.470157+09:00",
+  "results": [
+    {
+      "condition": "original",
+      "seed": "all",
+      "queries": 2000,
+      "same_color": 0.58025,
+      "same_type": 0.8408,
+      "random_color": 0.15510605302651329,
+      "random_type": 0.0756088044022011
+    },
+    {
+      "condition": "original",
+      "seed": 42,
+      "queries": 500,
+      "same_color": 0.5938,
+      "same_type": 0.833,
+      "random_color": 0.15701750875437723,
+      "random_type": 0.07597298649324662
+    },
+    {
+      "condition": "original",
+      "seed": 43,
+      "queries": 500,
+      "same_color": 0.6016,
+      "same_type": 0.8378,
+      "random_color": 0.1627583791895948,
+      "random_type": 0.0744272136068034
+    },
+    {
+      "condition": "original",
+      "seed": 44,
+      "queries": 500,
+      "same_color": 0.5734,
+      "same_type": 0.8356,
+      "random_color": 0.15505952976488244,
+      "random_type": 0.07931165582791397
+    },
+    {
+      "condition": "no_color",
+      "seed": "all",
+      "queries": 2000,
+      "same_color": 0.195,
+      "same_type": 0.8964,
+      "random_color": 0.15510605302651329,
+      "random_type": 0.0756088044022011
+    },
+    {
+      "condition": "no_color",
+      "seed": 42,
+      "queries": 500,
+      "same_color": 0.1984,
+      "same_type": 0.8964,
+      "random_color": 0.15701750875437723,
+      "random_type": 0.07597298649324662
+    },
+    {
+      "condition": "no_color",
+      "seed": 43,
+      "queries": 500,
+      "same_color": 0.1996,
+      "same_type": 0.891,
+      "random_color": 0.1627583791895948,
+      "random_type": 0.0744272136068034
+    },
+    {
+      "condition": "no_color",
+      "seed": 44,
+      "queries": 500,
+      "same_color": 0.1858,
+      "same_type": 0.8884,
+      "random_color": 0.15505952976488244,
+      "random_type": 0.07931165582791397
+    },
+    {
+      "condition": "no_color_collection",
+      "seed": "all",
+      "queries": 2000,
+      "same_color": 0.195,
+      "same_type": 0.8964,
+      "random_color": 0.15510605302651329,
+      "random_type": 0.0756088044022011
+    },
+    {
+      "condition": "no_color_collection",
+      "seed": 42,
+      "queries": 500,
+      "same_color": 0.1984,
+      "same_type": 0.8964,
+      "random_color": 0.15701750875437723,
+      "random_type": 0.07597298649324662
+    },
+    {
+      "condition": "no_color_collection",
+      "seed": 43,
+      "queries": 500,
+      "same_color": 0.1996,
+      "same_type": 0.891,
+      "random_color": 0.1627583791895948,
+      "random_type": 0.0744272136068034
+    },
+    {
+      "condition": "no_color_collection",
+      "seed": 44,
+      "queries": 500,
+      "same_color": 0.1858,
+      "same_type": 0.8884,
+      "random_color": 0.15505952976488244,
+      "random_type": 0.07931165582791397
+    }
+  ],
+  "collection_rows": 0,
+  "label_mismatch": 117,
+  "code_sha256": "90f18f3662dc79ee8eedeb39461ae82ddc7eb5a735dcdae3c178f31bdd41157d",
+  "input_sha256": "e3ed036ce6750c4245db33cd501589ba101a7a44e5fe0eb300b0e941aa776126",
+  "versions": {
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "faiss": "1.16.0"
+  },
+  "publication_note": "원본 실행 결과에서 질의별 query_rows를 제외한 집계본. code_sha256은 당시 실행한 원본 코드의 해시."
+}
