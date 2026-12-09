@@ -62,12 +62,15 @@ def load_all():
 LOG_PATH = C.ART_DIR / "logs" / "events.jsonl"
 LOG_LOCK = threading.Lock()
 SESSIONS = {}   # anon_id → {item_id: (source, position)}  (출처는 화면에 보내지 않음)
+ROUNDS = {}     # [5주차] anon_id → (요청 내용, 보낸 추천 순서). 참여자 1명 = 추천 1회 (노출 12개)
+REC_LOCK = threading.Lock()   # 같은 요청이 동시에 두 번 와도 노출을 한 번만 기록
 
 
 def load_live():
     try:
         from ranking.live import LiveRecommender
-        STATE["live"] = {"A": LiveRecommender("A"), "B": LiveRecommender("B")}
+        # [5주차] 두 안에 같은 인기 섞기(config.POP_ALPHA, 기본 0.5 · 최근 7일)를 적용 → A·B 차이는 사진 벡터 하나뿐
+        STATE["live"] = {v: LiveRecommender(v, alpha=C.POP_ALPHA, pop_days=C.POP_DAYS) for v in ("A", "B")}
         STATE.pop("live_error", None)
     except Exception as e:  # 추천팀 모델이 아직 없음
         STATE["live"], STATE["live_error"] = None, str(e)
@@ -114,7 +117,9 @@ def reload():
 
 @app.get("/models")
 def models():
-    return {"models": list(STATE["recs"]), "default": STATE["default"], "similar_ready": STATE["sim"] is not None}
+    return {"models": list(STATE["recs"]), "default": STATE["default"], "similar_ready": STATE["sim"] is not None,
+            "live_ready": STATE.get("live") is not None, "live_error": STATE.get("live_error"),
+            "pop_alpha": C.POP_ALPHA, "pop_days": C.POP_DAYS, "onboarding_items": len(STATE.get("onboarding", []))}
 
 
 @app.get("/recommend/{user_id}")
@@ -208,18 +213,28 @@ def recommend_live(req: RecReq, k: int = C.K):
         raise HTTPException(503, f"추천팀 실사용 모델 없음: {STATE.get('live_error')}")
     if req.anon_id not in SESSIONS:
         raise HTTPException(404, "세션 없음 — /api/session 먼저")
-    for i in req.picks:
-        log_event(req.anon_id, "pick", i)
-    a = STATE["live"]["A"].recommend_from_items(req.picks, k)
-    b = STATE["live"]["B"].recommend_from_items(req.picks, k)
-    rng = np.random.default_rng(int(req.anon_id, 16))
-    mixed = team_draft(a, b, k, rng)
-    in_a, in_b = set(a), set(b)
-    SESSIONS[req.anon_id] = {}
-    for pos, (iid, team) in enumerate(mixed, 1):
-        src = "both" if (iid in in_a and iid in in_b) else team   # 양쪽 다 추천한 상품은 승부에서 제외
-        SESSIONS[req.anon_id][iid] = (src, pos, team)
-        log_event(req.anon_id, "impression", iid, pos, src, team)
+    key = (tuple(req.picks), k)
+    with REC_LOCK:
+        if req.anon_id in ROUNDS:
+            # [5주차] 재전송(새로 고침·네트워크 재시도)은 기록 없이 같은 목록을 돌려줌.
+            # 노출이 두 번 기록되면 전환율이 절반으로 보이므로, 참여자 1명 = 추천 1회로 고정.
+            done_key, shown = ROUNDS[req.anon_id]
+            if done_key != key:
+                raise HTTPException(409, "이미 추천을 받은 참여 번호입니다 — 새로 시작하려면 페이지를 새로 고쳐 주세요")
+            return {"items": [item_card(i) for i in shown]}
+        for i in req.picks:
+            log_event(req.anon_id, "pick", i)
+        a = STATE["live"]["A"].recommend_from_items(req.picks, k)
+        b = STATE["live"]["B"].recommend_from_items(req.picks, k)
+        rng = np.random.default_rng(int(req.anon_id, 16))
+        mixed = team_draft(a, b, k, rng)
+        in_a, in_b = set(a), set(b)
+        SESSIONS[req.anon_id] = {}
+        for pos, (iid, team) in enumerate(mixed, 1):
+            src = "both" if (iid in in_a and iid in in_b) else team   # 양쪽 다 추천한 상품은 승부에서 제외
+            SESSIONS[req.anon_id][iid] = (src, pos, team)
+            log_event(req.anon_id, "impression", iid, pos, src, team)
+        ROUNDS[req.anon_id] = (key, [i for i, _ in mixed])
     return {"items": [item_card(i) for i, _ in mixed]}
 
 
@@ -268,8 +283,11 @@ async function rec(){go.disabled=true;const j=await post('/api/recommend',{anon_
  step1.style.display='none';step2.style.display='block';
  rs.innerHTML=j.items.map(it=>`<div class="card"><img src="${it.image}"><div>${it.category??''}</div>
  <div class="row"><button onclick="ev(this,'${it.item_id}','click')">보기</button><button onclick="ev(this,'${it.item_id}','like')">찜</button></div></div>`).join('')}
-function ev(btn,id,e){if(btn.classList.contains('done'))return;btn.classList.add('done');
- post('/api/event',{anon_id:anon,item_id:id,event:e});thx.textContent='기록되었습니다. 마음껏 둘러보신 뒤 창을 닫으셔도 됩니다.'}
+async function ev(btn,id,e){if(btn.classList.contains('done')||btn.disabled)return;btn.disabled=true;
+ try{const r=await fetch('/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({anon_id:anon,item_id:id,event:e})});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.detail||('오류 '+r.status))}
+  btn.classList.add('done');thx.textContent='기록되었습니다. 마음껏 둘러보신 뒤 창을 닫으셔도 됩니다.'}
+ catch(err){btn.disabled=false;thx.textContent='기록하지 못했습니다 ('+err.message+'). 다시 눌러 주세요. 계속 안 되면 페이지를 새로 고쳐 처음부터 해 주세요.'}}
 </script></html>"""
 
 

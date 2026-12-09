@@ -3,6 +3,7 @@
 데이터셋이 바뀌면 이 파일의 '원본 데이터' 부분만 고칩니다.
 기본값은 Kaggle H&M Personalized Fashion Recommendations 형식입니다.
 """
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -46,3 +47,18 @@ ITEM_EMB = ART_DIR / "item_emb.parquet"  # 검색팀 → 추천팀
 K = 12                   # 최종 추천 개수
 CANDIDATES = 200         # Two-Tower 후보 개수
 EMB_DIM = 512            # CLIP ViT-B/32 임베딩 차원
+
+# ── 5주차 최종 조합 (팀 합의 · 멘토 전체 데이터 검증) ─────────────
+# 추천팀 4주차: 학습 10회, 온도 0.10, 번호 가림 0.5 (ranking/two_tower.py 기본값)
+TT_EPOCHS = 10
+TT_TEMP = 0.1
+TT_ID_DROP = 0.5
+# 인기 섞기: 섞은 점수 = 모델 점수(표준화) + POP_ALPHA × 인기 점수(log(1+판매 수) 표준화)
+#   alpha 0.5는 추천팀 4주차 팀 값(권구현·오영민 합의). 멘토 전체 데이터(S0·S1·S2)에서도 모든 단계·시드에서 recall이 올랐음.
+#   시연 서버에 적용한 것은 5주차 통합 때의 선택입니다(4주차 유지연 리허설은 섞기 없는 alpha 0 서버).
+#   대가: 서로 다른 상품 수·흰색 일치가 줄어듦(권구현·홍연일 4주차). 끄려면 환경변수 KKU_POP_ALPHA=0
+POP_ALPHA = float(os.environ.get("KKU_POP_ALPHA", "0.5"))
+POP_DAYS = 7             # 0이면 학습 기간 전체 판매 수
+# 검색팀 4주차(김대한): 첫 화면 대표 상품 시드 (artifacts/onboarding_items.parquet)
+ONBOARDING_SEED = 45
+ONBOARDING_N = 60

@@ -45,8 +45,8 @@ def pick_representatives(X: np.ndarray, n: int, seed: int = C.SEED):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=60)
-    ap.add_argument("--seed", type=int, default=C.SEED, help="[4주차] 군집 시드. 검색팀이 정한 최종 시드를 넣습니다")
+    ap.add_argument("--n", type=int, default=C.ONBOARDING_N)
+    ap.add_argument("--seed", type=int, default=C.ONBOARDING_SEED, help="[5주차] 기본값 = 검색팀 최종 시드 45 (김대한 4주차)")
     a = ap.parse_args()
     ids, X = load_item_emb("img")
     items = load_items().set_index("item_id")

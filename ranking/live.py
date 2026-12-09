@@ -1,6 +1,7 @@
 """[후보 생성·랭킹 · 2팀] 실사용 추천 — 200명 학생이 고른 상품 5개로 바로 추천 12개
 
     python -m ranking.live --variant B --items 0100000007 0100000014 0100000021
+    python -m ranking.live --variant B --alpha 0 --items ...     # 인기 섞기 없이 (3주차 방식)
 
 학생은 이 쇼핑몰 구매 이력이 없으므로 '처음 보는 사용자' 칸 + 고른 상품들을 이력으로 써서
 Two-Tower 사용자 벡터를 만들고, 전체 상품과 비교해 후보를 뽑은 뒤 정렬 규칙을 적용합니다.
@@ -10,6 +11,11 @@ Two-Tower 사용자 벡터를 만들고, 전체 상품과 비교해 후보를 �
     from ranking.live import LiveRecommender
     rec = LiveRecommender("B")
     rec.recommend_from_items(["0100000007", ...], k=12)
+
+[5주차] 인기 섞기 (추천팀 4주차 권구현·오영민 합의, alpha 0.5 · 최근 7일)
+    섞은 점수 = 모델 점수(표준화) + alpha × 인기 점수(log(1+판매 수) 표준화)
+    LiveRecommender(variant, alpha=0)이 기본이라 3·4주차 실험 스크립트는 예전과 같은 결과를 냅니다.
+    시연 서버(experiment/server.py)와 이 파일의 명령줄은 config.POP_ALPHA(0.5)를 씁니다.
 """
 import argparse
 import sys
@@ -20,7 +26,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import config as C  # noqa: E402
-from common.interfaces import load_items  # noqa: E402
+from common.interfaces import history_for, load_items  # noqa: E402
 from ranking.two_tower import HIST_LEN, ItemTower, UserTower  # noqa: E402
 
 
@@ -72,8 +78,19 @@ def apply_rules(scores, item_ids, categories, exclude, k=C.K, max_per_cat=4):
     return selected
 
 
+def pop_score(item_ids, split="test", days=C.POP_DAYS):
+    """[4주차 · 실험/4주차_인기섞기.py와 같은 정의] 평가 split 직전 기록의 최근 days일 판매 수 → log1p → 표준화.
+    days=0이면 기록 전체. 반환: item_ids 순서의 float32 배열."""
+    h = history_for(split)
+    if days:
+        h = h[h["ts"] > h["ts"].max() - np.timedelta64(days, "D")]
+    sales = h["item_id"].value_counts()
+    p = np.log1p(np.array([sales.get(i, 0) for i in item_ids], float))
+    return ((p - p.mean()) / (p.std() + 1e-9)).astype("float32")
+
+
 class LiveRecommender:
-    def __init__(self, variant: str = "B", split: str = "test", path=None):
+    def __init__(self, variant: str = "B", split: str = "test", path=None, alpha: float = 0.0, pop_days: int = C.POP_DAYS):
         ck = torch.load(path or C.ART_DIR / f"tt{variant}_{split}.pt", weights_only=False)
         self.item_ids = list(ck["item_ids"])
         self.pos = {iid: i for i, iid in enumerate(self.item_ids)}
@@ -88,6 +105,15 @@ class LiveRecommender:
         cat = load_items().set_index("item_id")["category"]
         self.cats = [cat.get(i, "unknown") for i in self.item_ids]
         self.variant = variant
+        self.alpha = float(alpha)
+        self.pop = pop_score(self.item_ids, split, pop_days) if self.alpha else None
+
+    def scores(self, picked):
+        """모델 점수. alpha > 0이면 표준화한 모델 점수에 alpha × 인기 점수를 더합니다."""
+        s = self.IV @ self.user_vector(picked)
+        if self.pop is None:
+            return s
+        return (s - s.mean()) / (s.std() + 1e-9) + self.alpha * self.pop
 
     def user_vector(self, picked):
         idx = [self.pos[i] for i in picked if i in self.pos][-HIST_LEN:]
@@ -98,8 +124,7 @@ class LiveRecommender:
             return self.ut(torch.tensor([self.unk]), H, M)[0].numpy()
 
     def recommend_from_items(self, picked, k: int = C.K):
-        scores = self.IV @ self.user_vector(picked)
-        return apply_rules(scores, self.item_ids, self.cats, exclude=picked, k=k)
+        return apply_rules(self.scores(picked), self.item_ids, self.cats, exclude=picked, k=k)
 
 
 if __name__ == "__main__":
@@ -107,6 +132,7 @@ if __name__ == "__main__":
     ap.add_argument("--variant", default="B", choices=["A", "B"])
     ap.add_argument("--items", nargs="+", required=True)
     ap.add_argument("--k", type=int, default=C.K)
+    ap.add_argument("--alpha", type=float, default=C.POP_ALPHA, help="인기 섞기 비율 (0이면 모델 점수만)")
     a = ap.parse_args()
-    for r, iid in enumerate(LiveRecommender(a.variant).recommend_from_items(a.items, a.k), 1):
+    for r, iid in enumerate(LiveRecommender(a.variant, alpha=a.alpha).recommend_from_items(a.items, a.k), 1):
         print(r, iid)

@@ -3,6 +3,9 @@
     python -m ranking.two_tower --variant A --split val     # A안: 상품 ID만
     python -m ranking.two_tower --variant B --split val     # B안: 상품 ID + CLIP 이미지 벡터
     python -m ranking.two_tower --variant A --split test    # 최종 평가용 (train+val로 재학습)
+    python -m ranking.two_tower --variant B --split val --shuffle-img   # [5주차] 대조군 B셔플 → ttB_shuf_val
+
+[5주차] 기본값 = 팀 최종 조합 (학습 10회, 온도 0.10, 번호 가림 0.5 → config.TT_*)
 
 결과
   artifacts/cands_tt{A|B}_{split}.parquet   후보 Top-200  → DeepFM 입력
@@ -117,13 +120,18 @@ def main():
     ap.add_argument("--variant", default="A", choices=["A", "B"])
     ap.add_argument("--split", default="val", choices=["val", "test"])
     ap.add_argument("--dim", type=int, default=64)
-    ap.add_argument("--epochs", type=int, default=5)
+    ap.add_argument("--epochs", type=int, default=C.TT_EPOCHS)
     ap.add_argument("--batch", type=int, default=512)
     ap.add_argument("--lr", type=float, default=3e-3)
-    ap.add_argument("--temp", type=float, default=0.05)
-    ap.add_argument("--id-drop", type=float, default=0.5, help="학습 중 사용자 번호를 가릴 확률 (실사용 조건 연습)")
+    ap.add_argument("--temp", type=float, default=C.TT_TEMP)
+    ap.add_argument("--id-drop", type=float, default=C.TT_ID_DROP, help="학습 중 사용자 번호를 가릴 확률 (실사용 조건 연습)")
+    ap.add_argument("--shuffle-img", type=int, nargs="?", const=2024, default=None,
+                    help="[5주차] B안 대조군: CLIP 벡터를 상품끼리 섞음 (기본 시드 2024). 서버에는 쓰지 않음")
     a = ap.parse_args()
+    if a.shuffle_img is not None and a.variant != "B":
+        ap.error("--shuffle-img는 --variant B와 함께만 씁니다")
     torch.manual_seed(C.SEED); np.random.seed(C.SEED)
+    tag = a.variant + ("_shuf" if a.shuffle_img is not None else "")
     dev = "cuda" if torch.cuda.is_available() else "cpu"
 
     items = load_items()
@@ -141,6 +149,9 @@ def main():
         hit = [(i, e_pos[iid]) for i, iid in enumerate(item_ids) if iid in e_pos]
         clip[[i for i, _ in hit]] = E[[j for _, j in hit]]
         print(f"B안: CLIP 벡터 연결 {len(hit):,}/{len(item_ids):,}개")
+        if a.shuffle_img is not None:  # [5주차] 멘토 전체 데이터 보고서의 대조군(B셔플)을 보고서 설명대로 다시 구현: 구조는 B와 같고 사진 벡터만 상품끼리 섞음
+            clip = clip[np.random.default_rng(a.shuffle_img).permutation(len(clip))]
+            print(f"B셔플: CLIP 행을 시드 {a.shuffle_img}로 섞음 (대조군 전용, 결과 이름 ttB_shuf)")
 
     it = ItemTower(len(item_ids), a.dim, clip).to(dev)
     ut = UserTower(len(users_train), a.dim, it).to(dev)
@@ -167,7 +178,7 @@ def main():
     # ── 모델 저장 (실사용 추천 ranking/live.py가 불러 씀) ──
     C.ART_DIR.mkdir(parents=True, exist_ok=True)
     torch.save({"state": ut.state_dict(), "item_ids": item_ids, "n_users": len(users_train), "dim": a.dim,
-                "variant": a.variant}, C.ART_DIR / f"tt{a.variant}_{a.split}.pt")
+                "variant": a.variant}, C.ART_DIR / f"tt{tag}_{a.split}.pt")
 
     # ── 후보 생성: 평가 대상 사용자 전원 ──
     ut.eval()
@@ -181,7 +192,7 @@ def main():
     index = faiss.IndexFlatIP(IV.shape[1]); index.add(IV)
     D, I = index.search(UV, C.CANDIDATES)
 
-    name = f"tt{a.variant}_{a.split}"
+    name = f"tt{tag}_{a.split}"
     cands = to_recs(eval_users, [[item_ids[j] for j in row] for row in I], D.tolist())
     C.ART_DIR.mkdir(parents=True, exist_ok=True)
     cands.to_parquet(C.ART_DIR / f"cands_{name}.parquet", index=False)
