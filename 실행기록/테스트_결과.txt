@@ -1,0 +1,10 @@
+실행일: 2026-11-20 (Asia/Seoul)
+프로젝트: 이준혁_4주차_작업 (3주차 코드 복사본 + 4주차 추가 자료)
+명령: python -m pytest tests -q
+환경: OMP_NUM_THREADS=1, OPENBLAS_NUM_THREADS=1, MKL_NUM_THREADS=1
+
+실제 실행 출력:
+.......................                                                  [100%]
+23 passed in 6.70s
+
+별도 데이터 검증은 검증_기록.json에 기록함.

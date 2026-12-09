@@ -1,0 +1,93 @@
+{
+  "label_mismatch_count": 117,
+  "n_candidates": 2000,
+  "rows": [
+    {
+      "n": 60,
+      "seed": 42,
+      "query_label_mismatch": 4,
+      "사진_parsed_count": 318,
+      "사진_parsed_rate": 0.53,
+      "사진_original_count": 343,
+      "사진_original_rate": 0.5716666666666667,
+      "설명글_parsed_count": 359,
+      "설명글_parsed_rate": 0.5983333333333334,
+      "설명글_original_count": 388,
+      "설명글_original_rate": 0.6466666666666666,
+      "original_chance": 0.18826913456728364
+    },
+    {
+      "n": 60,
+      "seed": 43,
+      "query_label_mismatch": 4,
+      "사진_parsed_count": 318,
+      "사진_parsed_rate": 0.53,
+      "사진_original_count": 343,
+      "사진_original_rate": 0.5716666666666667,
+      "설명글_parsed_count": 359,
+      "설명글_parsed_rate": 0.5983333333333334,
+      "설명글_original_count": 388,
+      "설명글_original_rate": 0.6466666666666666,
+      "original_chance": 0.1882691345672836
+    },
+    {
+      "n": 60,
+      "seed": 44,
+      "query_label_mismatch": 4,
+      "사진_parsed_count": 318,
+      "사진_parsed_rate": 0.53,
+      "사진_original_count": 343,
+      "사진_original_rate": 0.5716666666666667,
+      "설명글_parsed_count": 359,
+      "설명글_parsed_rate": 0.5983333333333334,
+      "설명글_original_count": 388,
+      "설명글_original_rate": 0.6466666666666666,
+      "original_chance": 0.18826913456728367
+    },
+    {
+      "n": 30,
+      "seed": 42,
+      "query_label_mismatch": 2,
+      "사진_parsed_count": 134,
+      "사진_parsed_rate": 0.44666666666666666,
+      "사진_original_count": 147,
+      "사진_original_rate": 0.49,
+      "설명글_parsed_count": 173,
+      "설명글_parsed_rate": 0.5766666666666667,
+      "설명글_original_count": 183,
+      "설명글_original_rate": 0.61,
+      "original_chance": 0.14927463731865934
+    },
+    {
+      "n": 30,
+      "seed": 43,
+      "query_label_mismatch": 3,
+      "사진_parsed_count": 170,
+      "사진_parsed_rate": 0.5666666666666667,
+      "사진_original_count": 183,
+      "사진_original_rate": 0.61,
+      "설명글_parsed_count": 192,
+      "설명글_parsed_rate": 0.64,
+      "설명글_original_count": 210,
+      "설명글_original_rate": 0.7,
+      "original_chance": 0.20271802567950636
+    },
+    {
+      "n": 30,
+      "seed": 44,
+      "query_label_mismatch": 3,
+      "사진_parsed_count": 141,
+      "사진_parsed_rate": 0.47,
+      "사진_original_count": 153,
+      "사진_original_rate": 0.51,
+      "설명글_parsed_count": 165,
+      "설명글_parsed_rate": 0.55,
+      "설명글_original_count": 179,
+      "설명글_original_rate": 0.5966666666666667,
+      "original_chance": 0.1546606636651659
+    }
+  ],
+  "raw_articles_sha256": "f13363d8b4c1592e74819eb080e87e27052d2fa2255fa3183fe18532a0fb86ae",
+  "source_sha256": "dd216c692faab9c85e525635409c59cf0552caa62f64eec398a1f629177d6c15",
+  "parsed_metrics_match_previous": true
+}
