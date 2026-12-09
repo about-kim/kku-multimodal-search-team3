@@ -1,0 +1,405 @@
+{
+  "items": 2000,
+  "fingerprint": "v1-3cb229cf2f",
+  "results": [
+    {
+      "seed": "all",
+      "queries": 2000,
+      "eligible": 1992,
+      "same_color": 0.19490000000000005,
+      "same_type": 0.8964000000000001,
+      "global_random": 0.15510605302651329,
+      "within_type_random": 0.1856479635262494,
+      "eligible_observed": 0.19477911646586346,
+      "matched_types_random": 0.18429414574776806
+    },
+    {
+      "seed": "42",
+      "queries": 500,
+      "eligible": 500,
+      "same_color": 0.198,
+      "same_type": 0.8964,
+      "global_random": 0.15701750875437723,
+      "within_type_random": 0.18678932097044332,
+      "eligible_observed": 0.198,
+      "matched_types_random": 0.18515995574105198
+    },
+    {
+      "seed": "43",
+      "queries": 500,
+      "eligible": 497,
+      "same_color": 0.1994,
+      "same_type": 0.891,
+      "global_random": 0.1627583791895948,
+      "within_type_random": 0.19696956833611504,
+      "eligible_observed": 0.19919517102615694,
+      "matched_types_random": 0.19564637371741536
+    },
+    {
+      "seed": "44",
+      "queries": 500,
+      "eligible": 498,
+      "same_color": 0.18580000000000002,
+      "same_type": 0.8884,
+      "global_random": 0.15505952976488244,
+      "within_type_random": 0.17553737302598768,
+      "eligible_observed": 0.18514056224899603,
+      "matched_types_random": 0.17867029369848966
+    }
+  ],
+  "by_type": [
+    {
+      "product_type": "bag",
+      "count": 10,
+      "same_color": 0.58,
+      "global_random": 0.2855927963981991,
+      "within_type_random": 0.6222222222222222,
+      "matched_types_random": 0.6004587087087088
+    },
+    {
+      "product_type": "ballerinas",
+      "count": 1,
+      "same_color": 0.2,
+      "global_random": 0.35117558779389696,
+      "within_type_random": null,
+      "matched_types_random": 0.21666666666666665
+    },
+    {
+      "product_type": "belt",
+      "count": 13,
+      "same_color": 1.0,
+      "global_random": 0.35117558779389696,
+      "within_type_random": 1.0,
+      "matched_types_random": 1.0
+    },
+    {
+      "product_type": "blazer",
+      "count": 51,
+      "same_color": 0.08627450980392155,
+      "global_random": 0.11545969062962853,
+      "within_type_random": 0.0956862745098039,
+      "matched_types_random": 0.09504504336588881
+    },
+    {
+      "product_type": "blouse",
+      "count": 93,
+      "same_color": 0.15806451612903222,
+      "global_random": 0.12496032962717918,
+      "within_type_random": 0.1531089294062646,
+      "matched_types_random": 0.1557065327334012
+    },
+    {
+      "product_type": "bodysuit",
+      "count": 11,
+      "same_color": 0.24545454545454548,
+      "global_random": 0.21237891673109283,
+      "within_type_random": 0.2909090909090909,
+      "matched_types_random": 0.2794914955316276
+    },
+    {
+      "product_type": "boots",
+      "count": 6,
+      "same_color": 0.65,
+      "global_random": 0.35117558779389696,
+      "within_type_random": 1.0,
+      "matched_types_random": 0.6972222222222223
+    },
+    {
+      "product_type": "bra",
+      "count": 130,
+      "same_color": 0.17461538461538462,
+      "global_random": 0.16044560741909417,
+      "within_type_random": 0.17626714370900418,
+      "matched_types_random": 0.17780200820156875
+    },
+    {
+      "product_type": "cardigan",
+      "count": 40,
+      "same_color": 0.1125,
+      "global_random": 0.12322411205602801,
+      "within_type_random": 0.1141025641025641,
+      "matched_types_random": 0.11485347985347985
+    },
+    {
+      "product_type": "costumes",
+      "count": 1,
+      "same_color": 0.2,
+      "global_random": 0.35117558779389696,
+      "within_type_random": null,
+      "matched_types_random": 0.2342857142857143
+    },
+    {
+      "product_type": "dress",
+      "count": 263,
+      "same_color": 0.18288973384030419,
+      "global_random": 0.163011163376365,
+      "within_type_random": 0.17545641888950161,
+      "matched_types_random": 0.1751464860932953
+    },
+    {
+      "product_type": "dungarees",
+      "count": 1,
+      "same_color": 0.4,
+      "global_random": 0.35117558779389696,
+      "within_type_random": null,
+      "matched_types_random": 0.2789038367376547
+    },
+    {
+      "product_type": "earring",
+      "count": 3,
+      "same_color": 0.4666666666666666,
+      "global_random": 0.003501750875437719,
+      "within_type_random": 1.0,
+      "matched_types_random": 0.45555555555555555
+    },
+    {
+      "product_type": "earrings",
+      "count": 2,
+      "same_color": 0.3,
+      "global_random": 0.002001000500250125,
+      "within_type_random": 0.0,
+      "matched_types_random": 0.3
+    },
+    {
+      "product_type": "flat shoe",
+      "count": 1,
+      "same_color": 0.1,
+      "global_random": 0.010505252626313157,
+      "within_type_random": null,
+      "matched_types_random": 0.08333333333333333
+    },
+    {
+      "product_type": "flat shoes",
+      "count": 1,
+      "same_color": 0.5,
+      "global_random": 0.35117558779389696,
+      "within_type_random": null,
+      "matched_types_random": 0.5
+    },
+    {
+      "product_type": "hair clip",
+      "count": 2,
+      "same_color": 0.2,
+      "global_random": 0.17708854427213608,
+      "within_type_random": 0.0,
+      "matched_types_random": 0.14444444444444443
+    },
+    {
+      "product_type": "hair string",
+      "count": 3,
+      "same_color": 0.09999999999999999,
+      "global_random": 0.1260630315157579,
+      "within_type_random": 0.0,
+      "matched_types_random": 0.11682539682539683
+    },
+    {
+      "product_type": "hair ties",
+      "count": 9,
+      "same_color": 0.2111111111111111,
+      "global_random": 0.16836195875715637,
+      "within_type_random": 0.19444444444444445,
+      "matched_types_random": 0.20555555555555557
+    },
+    {
+      "product_type": "heeled sandals",
+      "count": 6,
+      "same_color": 0.11666666666666665,
+      "global_random": 0.1298982824745706,
+      "within_type_random": 0.13333333333333333,
+      "matched_types_random": 0.11388888888888889
+    },
+    {
+      "product_type": "hoodie",
+      "count": 42,
+      "same_color": 0.04523809523809524,
+      "global_random": 0.10950713451964077,
+      "within_type_random": 0.07665505226480837,
+      "matched_types_random": 0.07765029589071401
+    },
+    {
+      "product_type": "jacket",
+      "count": 30,
+      "same_color": 0.14,
+      "global_random": 0.15019176254794067,
+      "within_type_random": 0.16091954022988506,
+      "matched_types_random": 0.14823568726836628
+    },
+    {
+      "product_type": "jumpsuit/playsuit",
+      "count": 17,
+      "same_color": 0.11764705882352941,
+      "global_random": 0.11935379454433098,
+      "within_type_random": 0.08823529411764706,
+      "matched_types_random": 0.0948852439444589
+    },
+    {
+      "product_type": "leggings/tights",
+      "count": 72,
+      "same_color": 0.4694444444444444,
+      "global_random": 0.2568089600355734,
+      "within_type_random": 0.48865414710485133,
+      "matched_types_random": 0.48335996995883934
+    },
+    {
+      "product_type": "necklace",
+      "count": 3,
+      "same_color": 0.2333333333333333,
+      "global_random": 0.0025012506253126563,
+      "within_type_random": 0.3333333333333333,
+      "matched_types_random": 0.2333333333333333
+    },
+    {
+      "product_type": "nipple covers",
+      "count": 1,
+      "same_color": 0.0,
+      "global_random": 0.015007503751875938,
+      "within_type_random": null,
+      "matched_types_random": 0.025384615384615384
+    },
+    {
+      "product_type": "other accessories",
+      "count": 1,
+      "same_color": 0.4,
+      "global_random": 0.35117558779389696,
+      "within_type_random": null,
+      "matched_types_random": 0.3785754985754986
+    },
+    {
+      "product_type": "polo shirt",
+      "count": 5,
+      "same_color": 0.13999999999999999,
+      "global_random": 0.11595797898949475,
+      "within_type_random": 0.1,
+      "matched_types_random": 0.12348110599078344
+    },
+    {
+      "product_type": "robe",
+      "count": 2,
+      "same_color": 0.05,
+      "global_random": 0.18434217108554277,
+      "within_type_random": 0.0,
+      "matched_types_random": 0.13177081454438758
+    },
+    {
+      "product_type": "sandals",
+      "count": 1,
+      "same_color": 0.0,
+      "global_random": 0.060030015007503754,
+      "within_type_random": null,
+      "matched_types_random": 0.0
+    },
+    {
+      "product_type": "shirt",
+      "count": 48,
+      "same_color": 0.20625000000000002,
+      "global_random": 0.10972152743038184,
+      "within_type_random": 0.17819148936170212,
+      "matched_types_random": 0.17467918847932676
+    },
+    {
+      "product_type": "shorts",
+      "count": 76,
+      "same_color": 0.1539473684210526,
+      "global_random": 0.13216476659382323,
+      "within_type_random": 0.12315789473684212,
+      "matched_types_random": 0.12620664287769554
+    },
+    {
+      "product_type": "skirt",
+      "count": 65,
+      "same_color": 0.19538461538461538,
+      "global_random": 0.16515950282833725,
+      "within_type_random": 0.17596153846153847,
+      "matched_types_random": 0.17594993534582287
+    },
+    {
+      "product_type": "slippers",
+      "count": 2,
+      "same_color": 0.2,
+      "global_random": 0.24212106053026514,
+      "within_type_random": 0.0,
+      "matched_types_random": 0.24576923076923077
+    },
+    {
+      "product_type": "sneakers",
+      "count": 3,
+      "same_color": 0.06666666666666667,
+      "global_random": 0.10121727530431883,
+      "within_type_random": 0.3333333333333333,
+      "matched_types_random": 0.08156906906906908
+    },
+    {
+      "product_type": "sweater",
+      "count": 126,
+      "same_color": 0.15793650793650799,
+      "global_random": 0.13820005240715594,
+      "within_type_random": 0.1321904761904762,
+      "matched_types_random": 0.13332418546499067
+    },
+    {
+      "product_type": "t-shirt",
+      "count": 175,
+      "same_color": 0.10228571428571427,
+      "global_random": 0.12462516972772102,
+      "within_type_random": 0.12091954022988508,
+      "matched_types_random": 0.12202056917213343
+    },
+    {
+      "product_type": "top",
+      "count": 162,
+      "same_color": 0.21172839506172839,
+      "global_random": 0.17542104385526097,
+      "within_type_random": 0.20335863814124683,
+      "matched_types_random": 0.19603949296560788
+    },
+    {
+      "product_type": "trousers",
+      "count": 296,
+      "same_color": 0.21925675675675677,
+      "global_random": 0.13907967497262144,
+      "within_type_random": 0.1521071919377004,
+      "matched_types_random": 0.15435122247359875
+    },
+    {
+      "product_type": "underwear body",
+      "count": 5,
+      "same_color": 0.26,
+      "global_random": 0.2123061530765383,
+      "within_type_random": 0.3,
+      "matched_types_random": 0.23466351549684888
+    },
+    {
+      "product_type": "underwear bottom",
+      "count": 88,
+      "same_color": 0.24772727272727268,
+      "global_random": 0.19519987266360453,
+      "within_type_random": 0.2601880877742947,
+      "matched_types_random": 0.26161104580285616
+    },
+    {
+      "product_type": "vest top",
+      "count": 127,
+      "same_color": 0.1889763779527559,
+      "global_random": 0.17579655969717142,
+      "within_type_random": 0.2073490813648294,
+      "matched_types_random": 0.2067351299174176
+    },
+    {
+      "product_type": "wedge",
+      "count": 6,
+      "same_color": 0.08333333333333333,
+      "global_random": 0.08462564615641154,
+      "within_type_random": 0.0,
+      "matched_types_random": 0.07777777777777778
+    }
+  ],
+  "model": "openai/clip-vit-base-patch32",
+  "code_sha256": "f3f3a72d23b94fdca0699968a205157c07e0eea6cfbbac7981315957b550a3c6",
+  "input_sha256": "e3ed036ce6750c4245db33cd501589ba101a7a44e5fe0eb300b0e941aa776126",
+  "versions": {
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "faiss": "1.16.0"
+  }
+}
